@@ -1,0 +1,12 @@
+{
+    "name": "spot_cold_warehouse",
+    "prompt": "Transform this warehouse into a realistic industrial cold-storage facility while preserving the exact camera motion, Spot robot trajectory, warehouse geometry, shelving layout, obstacle locations, and navigation paths. Create a refrigerated environment with insulated walls, cold-room doors, industrial refrigeration equipment, chilled storage racks, wrapped inventory, temperature monitoring displays, frost accumulation on metal surfaces, subtle condensation, and cool blue-white industrial lighting. Add realistic cold-storage details such as sealed containers, refrigerated pallets, safety signage, and moisture-resistant flooring. Maintain the same spatial structure and object placements while changing the visual appearance to a professional, operational cold-chain logistics facility. The scene should be highly realistic, detailed, and suitable for autonomous robot navigation.",
+    "video_path": "spot_rgb.mp4",
+    "seed": 1,
+    "guidance": 3,
+
+    "seg": {
+        "control_path": "./seg/spot_seg_right.mp4",
+        "control_weight": 1.0
+    }
+}

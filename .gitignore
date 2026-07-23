@@ -1,0 +1,21 @@
+# Generated Cosmos Transfer runs (large; regenerate locally)
+outputs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Temporary encode folders
+tmp/
+temp/
+*.tmp

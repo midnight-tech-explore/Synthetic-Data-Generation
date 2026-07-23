@@ -1,0 +1,12 @@
+{
+    "name": "spot_dark_warehouse",
+    "prompt": "Transform this warehouse into a realistic very low-light and dim industrial facility while preserving the exact camera motion, Spot robot trajectory, warehouse geometry, shelving layout, obstacle locations, and navigation paths. Create a dimly lit environment with reduced ambient lighting, shadowed aisles, emergency exit signs, overhead industrial fixtures, localized task lighting, illuminated control panels, reflective safety markings, and very much darker warehouse surfaces. Introduce realistic lighting variations, occlusions, and shadow patterns while maintaining clear scene structure and navigability. The environment should resemble a warehouse operating during night shifts or reduced-power conditions and remain highly realistic and suitable for autonomous robot navigation.",
+    "video_path": "spot_rgb.mp4",
+    "seed": 1,
+    "guidance": 3,
+
+    "seg": { 
+        "control_path": "./seg/spot_seg_right.mp4",
+        "control_weight": 1.0
+    }
+}

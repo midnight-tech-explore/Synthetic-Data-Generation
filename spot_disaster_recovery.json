@@ -1,0 +1,12 @@
+{
+    "name": "spot_disaster_recovery",
+    "prompt": "Transform this warehouse into a realistic industrial facility undergoing disaster recovery while preserving the exact camera motion, Spot robot trajectory, warehouse geometry, shelving layout, obstacle locations, and navigation paths. Introduce signs of structural damage including fallen inventory, displaced pallets, damaged shelving, scattered debris, exposed building materials, temporary safety barriers, caution tape, emergency lighting, inspection equipment, and recovery personnel work areas. Add realistic dust accumulation, water stains, minor structural wear, and uneven lighting conditions while maintaining overall navigability. Preserve the original scene structure and robot path while transforming the environment into a realistic post-incident warehouse undergoing inspection and recovery operations. The scene should be highly realistic and suitable for autonomous robot inspection and navigation tasks.",
+    "video_path": "spot_rgb.mp4",
+    "seed": 1,
+    "guidance": 3,
+
+    "seg": {
+        "control_path": "./seg/spot_seg_right.mp4",
+        "control_weight": 1.0
+    }
+}
