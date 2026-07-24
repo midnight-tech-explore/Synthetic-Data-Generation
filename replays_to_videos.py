@@ -1,10 +1,4 @@
 #!/usr/bin/env python3
-"""
-Convert MobilityGen replay folders to RGB, depth, and segmentation videos.
-
-Uses original simulation frames only — no interpolation.
-Requires ffmpeg on PATH.
-"""
 
 from pathlib import Path
 import argparse
@@ -19,6 +13,7 @@ from tqdm import tqdm
 
 IMAGE_EXTS = {".png", ".jpg", ".jpeg"}
 
+# colors settled on for warehouse classes (unknown labels get a fallback below)
 CLASS_COLORS = {
     "BACKGROUND": [0, 0, 0],
     "UNLABELLED": [90, 90, 90],
@@ -51,6 +46,7 @@ FALLBACK_COLORS = np.array(
 
 def color_from_name(name):
     if name in CLASS_COLORS:
+        # CLASS_COLORS is RGB, OpenCV wants BGR
         return np.array(CLASS_COLORS[name][::-1], dtype=np.uint8)
     digest = hashlib.md5(name.encode()).digest()
     return FALLBACK_COLORS[digest[0] % len(FALLBACK_COLORS)]
@@ -92,7 +88,7 @@ def list_frames(folder):
 
 
 def enhance(frame):
-    """Light contrast / sharpen. Does not change motion."""
+    # slight contrast + sharpen (just for viewing, doesn't change the trajectory)
     frame = cv2.convertScaleAbs(frame, alpha=1.08, beta=3)
     sharp = cv2.GaussianBlur(frame, (0, 0), 2)
     return cv2.addWeighted(frame, 1.12, sharp, -0.12, 0)
@@ -117,6 +113,7 @@ def read_seg(path, lut):
 
 
 def encode_video(frames, output, fps):
+    # write frames to a temp dir then let ffmpeg pack them (keeps quality decent)
     temp = Path(tempfile.mkdtemp())
     try:
         for i, frame in enumerate(frames):
@@ -161,7 +158,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("input", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--fps", type=int, default=5)
+    parser.add_argument("--fps", type=int, default=5)  
     args = parser.parse_args()
 
     args.output.mkdir(parents=True, exist_ok=True)

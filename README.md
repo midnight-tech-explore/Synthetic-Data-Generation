@@ -1,10 +1,7 @@
-# Spot MobilityGen → Cosmos Transfer 2.5
+# Synthetic Data Generation
 
-Companion files for this YouTube video:
 
-**[How I Generate Thousands of Robotics Training Dataset in Minutes | NVIDIA Cosmos and Isaac Sim](https://www.youtube.com/watch?v=9Uch931cDx8)**
-
-This repo is the **companion material** from the YouTube video, which covers generating synthetic data with MobilityGen and augmenting it with Cosmos Transfer 2.5 into visually diverse variants (low-light, cold storage, disaster recovery) while preserving scene structure and robot trajectories.
+This repo includes the companion materials for the YouTube video (**[How to Generate Thousands of Robotics Datasets in Minutes with NVIDIA Cosmos + Isaac Sim](https://www.youtube.com/@midnight-tech-explore)**), which covers generating synthetic data with MobilityGen and augmenting it with Cosmos Transfer 2.5 into visually diverse variants (low-light, cold storage, disaster recovery) while preserving scene structure and robot trajectories.
 
 > These assets are meant to be used **inside** [Cosmos-Transfer2.5](https://github.com/nvidia-cosmos/cosmos-transfer2.5). Clone Transfer, set it up, place this folder under `assets/`, then run inference from the Transfer repo root.
 
